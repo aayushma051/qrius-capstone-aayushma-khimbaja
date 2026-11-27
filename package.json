@@ -1,0 +1,33 @@
+{
+  "name": "qrius-capstone-aayushmakhimbaja",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+ "scripts": {
+  "test": "playwright test",
+  "test:ui": "playwright test tests/ui",
+  "test:api": "playwright test tests/api",
+  "report": "playwright show-report test-results/html-report"
+},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aayushma051/qrius-capstone-aayushmakhimbaja.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/aayushma051/qrius-capstone-aayushmakhimbaja/issues"
+  },
+  "homepage": "https://github.com/aayushma051/qrius-capstone-aayushmakhimbaja#readme",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "dotenv": "^18.0.10",
+    "pg": "^8.23.1",
+    "typescript": "^7.0.2"
+  }
+}
