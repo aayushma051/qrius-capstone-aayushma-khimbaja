@@ -5,9 +5,11 @@ dotenv.config();
 
 export default defineConfig({
   testDir: './tests',
+  globalTeardown: './tests/global-teardown.ts',
   outputDir: 'test-results/artifacts',
   timeout: 30_000,
   fullyParallel: true,
+  workers: 3,
   retries: 0,
   reporter: [
     ['list'],
