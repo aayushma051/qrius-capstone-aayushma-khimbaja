@@ -73,8 +73,9 @@ test('TC_UI_16 Escape and the close button both close the modal', async ({ homeP
 test('TC_UI_17 mobile layout keeps search usable without horizontal scroll', async ({ homePage, page }) => {
   await page.setViewportSize({ width: 375, height: 667 });
   await homePage.open();
+  await homePage.search('QA Automation Engineer');
+  await expect(homePage.jobCards).toHaveCount(1);
   await expect(homePage.searchButton).toBeVisible();
-  await expect(homePage.statNumbers).toHaveCount(4);
   await expect.poll(() => homePage.hasHorizontalScroll()).toBe(false);
 });
 
