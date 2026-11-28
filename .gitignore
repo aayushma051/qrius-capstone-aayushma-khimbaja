@@ -157,3 +157,5 @@ vite.config.ts.timestamp-*
 .nx/migrate-runs
 
 test-results/artifacts/
+playwright-report/
+a11y-output.txt
