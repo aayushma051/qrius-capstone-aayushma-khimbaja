@@ -74,7 +74,8 @@ test('TC_UI_17 mobile layout keeps search usable without horizontal scroll', asy
   await page.setViewportSize({ width: 375, height: 667 });
   await homePage.open();
   await expect(homePage.searchButton).toBeVisible();
-  expect(await homePage.hasHorizontalScroll()).toBe(false);
+  await expect(homePage.statNumbers).toHaveCount(4);
+  await expect.poll(() => homePage.hasHorizontalScroll()).toBe(false);
 });
 
 // ---- Tests below are EXPECTED TO FAIL: each exposes a bug. Do not change them. ----
