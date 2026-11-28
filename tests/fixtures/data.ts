@@ -67,3 +67,16 @@ export function newJob(overrides: Partial<NewJob> = {}): NewJob {
     ...overrides,
   };
 }
+
+export const SEED_ACCOUNTS: { email: string; role: string }[] = [
+  { email: 'admin@daihireme.com', role: 'admin' },
+  { email: 'sita@techcorp.com', role: 'employer' },
+  { email: 'ramesh@leapfrog.com', role: 'employer' },
+  { email: 'priya@daraz.com', role: 'employer' },
+  { email: 'bikash@cotiviti.com', role: 'employer' },
+  { email: 'ram@gmail.com', role: 'jobseeker' },
+  { email: 'gita@gmail.com', role: 'jobseeker' },
+  { email: 'hari@gmail.com', role: 'jobseeker' },
+  { email: 'sunita@gmail.com', role: 'jobseeker' },
+  { email: 'prakash@gmail.com', role: 'jobseeker' },
+];
