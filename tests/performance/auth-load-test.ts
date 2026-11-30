@@ -20,7 +20,7 @@ export default function () {
   });
   check(res, {
     'status is 200': (r) => r.status === 200,
-    'has token': (r) => r.body.includes('token'),
+    'has token': (r) => String(r.body).includes('token'),
   });
   sleep(2);
 }

@@ -17,7 +17,7 @@ export default function () {
   const res = http.get('http://localhost:3000/api/jobs?page=1&limit=10');
   check(res, {
     'status is 200': (r) => r.status === 200,
-    'has jobs array': (r) => r.body.includes('jobs'),
+    'has jobs array': (r) => String(r.body).includes('jobs'),
   });
   sleep(1);
 }
