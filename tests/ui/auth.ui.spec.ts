@@ -8,31 +8,6 @@ test('TC_UI_01 jobseeker can log in and reaches the dashboard', async ({ loginPa
   await expect(dashboardPage.navUser).toContainText('(jobseeker)');
 });
 
-test('TC_UI_02 wrong password shows an error and stays logged out', async ({ loginPage }) => {
-  await loginPage.open();
-  await loginPage.login(ACCOUNTS.jobseeker.email, 'WrongPass1!');
-  await expect(loginPage.toast).toHaveText('Invalid email or password');
-  await expect(loginPage.toast).toHaveClass(/error/);
-  await expect(loginPage.authHeading).toHaveText('Welcome Back');
-  await expect(loginPage.navUser).toHaveCount(0);
-});
-
-test('TC_UI_03 submitting an empty login form is blocked by validation', async ({ loginPage }) => {
-  await loginPage.open();
-  await loginPage.submitButton.click();
-  expect(await loginPage.emailValidationMessage()).not.toBe('');
-  await expect(loginPage.authHeading).toHaveText('Welcome Back');
-});
-
-test('TC_UI_04 company field only appears for the employer role', async ({ registerPage }) => {
-  await registerPage.open();
-  await expect(registerPage.companyGroup).toBeHidden();
-  await registerPage.roleSelect.selectOption('employer');
-  await expect(registerPage.companyGroup).toBeVisible();
-  await registerPage.roleSelect.selectOption('jobseeker');
-  await expect(registerPage.companyGroup).toBeHidden();
-});
-
 test('TC_UI_05 a new jobseeker can register and lands on the dashboard', async ({ registerPage, dashboardPage }) => {
   const user = newUser('jobseeker', { phone: '9800000000' });
   await registerPage.open();

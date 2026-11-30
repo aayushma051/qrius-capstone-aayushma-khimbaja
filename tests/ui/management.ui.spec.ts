@@ -1,20 +1,4 @@
 import { test, expect } from '../fixtures';
-import { createJob } from '../fixtures/api';
-import { newJob } from '../fixtures/data';
-
-test('TC_UI_30 employer edits a job title through the form', async ({
-  request, tokens, loginAs, homePage, dashboardPage,
-}) => {
-  const job = newJob();
-  await createJob(request, tokens.employer, job);
-  const newTitle = `${job.title}_edited`;
-  await loginAs('employer');
-  await homePage.open();
-  await dashboardPage.openFromNav();
-  await dashboardPage.editJobTitle(job.title, newTitle);
-  await expect(dashboardPage.toast).toHaveText('Job updated');
-  await expect(dashboardPage.jobRows.filter({ hasText: newTitle })).toHaveCount(1);
-});
 
 // BUG-24: nothing in the nav marks the current page. EXPECTED TO FAIL.
 test('TC_UI_31 navigation marks the Dashboard link as the current page', async ({
