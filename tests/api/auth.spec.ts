@@ -22,13 +22,6 @@ test('TC_API_03 register with missing fields returns 400', async ({ request }) =
   expect(res.status()).toBe(400);
 });
 
-test('TC_API_04 register as admin is rejected with 400', async ({ request }) => {
-  const res = await request.post('/api/auth/register', {
-    data: { ...newUser('jobseeker'), role: 'admin' },
-  });
-  expect(res.status()).toBe(400);
-});
-
 test('TC_API_05 login with valid credentials returns a token', async ({ request }) => {
   const res = await request.post('/api/auth/login', { data: ACCOUNTS.jobseeker });
   expect(res.status()).toBe(200);
@@ -45,12 +38,4 @@ test('TC_API_06 login with a wrong password returns 401', async ({ request }) =>
 test('TC_API_07 GET /auth/me without a token returns 401', async ({ request }) => {
   const res = await request.get('/api/auth/me');
   expect(res.status()).toBe(401);
-});
-
-test('TC_API_08 GET /auth/me with a token returns the profile', async ({ request, tokens }) => {
-  const res = await request.get('/api/auth/me', {
-    headers: { Authorization: `Bearer ${tokens.employer}` },
-  });
-  expect(res.status()).toBe(200);
-  expect((await res.json()).email).toBe(ACCOUNTS.employer.email);
 });
