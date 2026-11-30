@@ -82,9 +82,9 @@ Run each dimension folder on its own if your machine struggles. Avoid `--headed`
 ### k6 performance scripts
 
 ```bash
-k6 run tests/performance/jobs-load-test.js
-k6 run tests/performance/auth-load-test.js
-k6 run tests/performance/spike-test.js
+k6 run tests/performance/jobs-load-test.ts
+k6 run tests/performance/auth-load-test.ts
+k6 run tests/performance/spike-test.ts
 ```
 
 ## Test data and isolation
