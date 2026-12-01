@@ -34,7 +34,7 @@ tests/
   global-teardown.ts    removes test-created data after the run
 ```
 
-k6 scripts live in `tests/performance/` (`jobs-load-test.js`, `auth-load-test.js`, `spike-test.js`). They are JavaScript because k6 runs JavaScript and the provided Performance Testing Guide uses it.
+k6 scripts live in tests/performance/ (jobs-load-test.ts, auth-load-test.ts, spike-test.ts) and run directly with k6.
 
 ## Prerequisites
 
